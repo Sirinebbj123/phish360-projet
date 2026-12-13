@@ -1,31 +1,4 @@
-"""Tâche 10 - évaluation finale et comparaison complète des modèles (RQ1, RQ2).
 
-Rassemble TOUS les modèles à partir de leurs prédictions sur le test (results/preds_*.parquet) :
-  baselines MLlib (tâche 5) : url_tfidf, html_tfidf, tech_gbt, concat
-  deep unimodal (6, 7, 8)   : url_charcnn, html_distilbert, img_resnet18
-  classique Python (9)      : tech_xgb
-  fusion (9)                : fusion_stacking, fusion_concat, fusion_gated
-
-Pour chaque protocole :
-  - les 5 métriques recalculées de la même façon pour tous (seuil 0,5), avec un intervalle de
-    confiance à 95 % du F1 et de la PR-AUC (bootstrap, 1 000 tirages des pages de test) ;
-  - un test de significativité entre la meilleure fusion et chaque autre modèle, sur les mêmes pages :
-    différence de F1 par bootstrap apparié + test de McNemar (erreurs différentes ou non ?) ;
-  - RQ1 : la meilleure fusion bat-elle la meilleure modalité seule ?
-  - RQ2 : baisse de F1 entre le contrôle aléatoire (rq2ctrl) et le vrai découpage temporel (rq2).
-
-Sorties :
-  results/final_comparaison.csv        une ligne par (protocole, modèle), avec les IC
-  results/final_significativite.csv    meilleure fusion contre chaque modèle
-  results/final_rq2_derive.csv         F1 rq1 / rq2ctrl / rq2 et la perte due au temps
-  results/rapport_sprint2.md           tableaux + conclusions, prêts à copier dans le rapport
-  results/figures/final_f1_<proto>.png, final_pr_<proto>.png, final_rq2_derive.png,
-  results/figures/final_ablation.png, final_cout.png
-
-Usage :
-    python src/evaluate_final.py
-    python src/evaluate_final.py --boot 2000
-"""
 import argparse
 import glob
 import os

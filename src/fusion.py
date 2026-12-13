@@ -1,38 +1,4 @@
-"""Tâche 9 - fusion des 4 modalités (RQ1, et RQ2 pour la robustesse dans le temps).
 
-Entrées (une par modalité, produites par les tâches 6, 7, 8 et 4) :
-  url   data/emb/url_<proto>.parquet    128 nombres (CharCNN)     + sa probabilité
-  html  data/emb/html_<proto>.parquet   256 nombres (DistilBERT)  + sa probabilité
-  img   data/emb/img_<proto>.parquet    256 nombres (ResNet18)    + sa probabilité + img_ok
-  tech  data/features/tech_feat         35 features techniques (log + standardisation)
-
-Trois stratégies de fusion, du plus simple au plus riche :
-  fusion_stacking  fusion TARDIVE : une régression logistique combine les 4 probabilités
-                   (URL, HTML, image, et un XGBoost sur les features techniques). Elle apprend
-                   UNIQUEMENT sur les pages de validation, qu'aucun encodeur n'a vues : ses poids
-                   ne sont donc pas faussés par le sur-apprentissage des encodeurs. 5 paramètres seulement.
-  fusion_concat    fusion INTERMÉDIAIRE : chaque modalité est projetée en 64 nombres, on concatène,
-                   puis un petit réseau (MLP) décide. Apprend sur 'train', arrêt anticipé sur 'val'.
-  fusion_gated     comme concat, mais une "porte" (attention) donne un poids à chaque modalité pour
-                   chaque page : on sait ensuite sur quelle modalité le modèle s'est appuyé (tâche 12).
-  Les deux MLP utilisent le "modality dropout" (une modalité entière est masquée au hasard pendant
-  l'entraînement) pour ne pas dépendre d'une seule modalité, et une moyenne sur 3 graines.
-
-Ablation (réponse directe à RQ1) : stacking et concat sont refaits sur TOUTES les combinaisons de
-modalités (15 combinaisons) -> results/fusion_ablation.csv.
-
-Sorties :
-  results/deep_results.csv            lignes tech_xgb, fusion_stacking, fusion_concat, fusion_gated
-  results/preds_<modele>.parquet      probabilités des pages de test
-  results/fusion_ablation.csv         F1 / PR-AUC de chaque combinaison de modalités
-  results/fusion_poids.csv            poids des modalités (coefficients du stacking, portes du gated)
-  models/tech_xgb_<proto>.json        XGBoost technique (réutilisé par l'explicabilité, tâche 12)
-
-Usage :
-    python src/fusion.py                     # 3 protocoles, toutes les modalités disponibles
-    python src/fusion.py --only rq1 --no-ablation
-    python src/fusion.py --modalites url html tech      # sans l'image
-"""
 import argparse
 import itertools
 import os

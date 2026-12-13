@@ -1,23 +1,4 @@
-"""Tâche 4 - prétraitement distribué des 4 modalités.
 
-Lit data/phish360_raw.parquet (uniquement les pages gardées par data/clean_index.parquet)
-et écrit un Parquet par modalité dans data/features/ :
-
-  url_feat   URL découpée (schéma, sous-domaine, domaine, suffixe, chemin, paramètres) + mesures lexicales
-  html_text  titre + texte visible (pour le modèle texte) + comptage des balises sensibles
-  img_224    capture redimensionnée en 224 x 224, stockée en JPEG (≈ 15 Ko au lieu de 600 Ko)
-  tech_feat  ~30 features numériques (URL + HTML + tailles) pour les modèles classiques (tâche 5)
-
-La normalisation des images (moyenne / écart-type ImageNet) se fera au chargement en tâche 8 :
-stocker des tenseurs float prendrait 224*224*3*4 = 600 Ko par page, soit ≈ 6 Go.
-
-Comme l'ingestion, le travail suit les lots chunk=XXX du Parquet brut : un lot terminé
-(fichier _SUCCESS) n'est pas refait, et une pause laisse refroidir le PC entre deux lots.
-
-Usage :
-    python src/preprocess.py                  # 4 cœurs, pause de 20 s
-    python src/preprocess.py --only html      # une seule modalité (url, html, image)
-"""
 import argparse
 import csv
 import io

@@ -1,28 +1,4 @@
-"""Tâche 11 - benchmark RQ3 : coût du pipeline distribué selon le volume et le nombre de cœurs.
 
-Chaque "run" relance le vrai pipeline sur une partie des données :
-  1. prétraitement URL + HTML + image (mêmes fonctions que src/preprocess.py)
-  2. entraînement d'un GBT MLlib sur les features techniques (comme tech_gbt en tâche 5)
-
-Le volume est réglé en prenant une partie des lots du Parquet brut (25 % = 6 lots sur 22, etc.).
-Par défaut 5 runs (environ 30 à 40 minutes avec les pauses) :
-  - volume : 25 %, 50 %, 100 % avec 4 cœurs         -> le temps suit-il le volume ? (passage à l'échelle)
-  - cœurs  : 1, 2, 4 avec 50 % du volume            -> combien gagne-t-on en ajoutant des cœurs ? (accélération)
-
-Sorties :
-  results/rq3_benchmark.csv
-  results/figures/rq3_volume.png   temps selon le volume
-  results/figures/rq3_coeurs.png   temps et accélération selon le nombre de cœurs
-
-Complément Sprint 2 :
-  --grid      grille complète volumes x cœurs (9 runs au lieu de 5)
-  --repeat 3  chaque configuration répétée 3 fois -> moyenne et écart-type (figures avec barres d'erreur)
-
-Usage :
-    python src/benchmark_rq3.py
-    python src/benchmark_rq3.py --grid --repeat 3 --out results/rq3_benchmark_grille.csv   # ≈ 2 h
-    python src/benchmark_rq3.py --volumes 0.25 0.5 --cores 1 2      # version plus courte
-"""
 import argparse
 import os
 import shutil

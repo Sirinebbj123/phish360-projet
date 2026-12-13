@@ -1,16 +1,4 @@
-"""Tâche 2 - ingestion distribuée de Phish360 vers Parquet.
 
-Chaque dossier (une page web) devient UNE ligne : id, split, label, url, html, image, tailles, dates.
-Spark répartit les dossiers entre les cœurs ; chaque cœur lit ses fichiers en parallèle.
-
-Usage :
-    python src/ingest.py "C:/bigdata/Phish360"                 # tout le dataset (4 cœurs, lots de 500 pages)
-    python src/ingest.py "C:/bigdata/Phish360" --limit 200     # test rapide sur 200 pages
-    python src/ingest.py "C:/bigdata/Phish360" --cores 8       # plus rapide si le PC ne chauffe pas
-
-Le travail est découpé en lots (dossiers chunk=000, chunk=001, ...). Si le PC s'arrête,
-relancez la même commande : les lots déjà terminés sont sautés.
-"""
 import argparse
 import csv
 import os

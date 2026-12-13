@@ -1,25 +1,4 @@
-"""Tâche 5 - baselines classiques avec Spark MLlib.
 
-Quatre modèles, entraînés et évalués en distribué :
-  url_tfidf   n-grammes de caractères (3 et 4) de l'URL -> TF-IDF -> régression logistique
-  html_tfidf  mots du titre + texte visible -> TF-IDF -> régression logistique
-  tech_gbt    35 features techniques -> arbres boostés (GBT)
-  concat      les trois vecteurs mis bout à bout -> régression logistique (fusion "naïve")
-
-Deux protocoles :
-  rq1  entraînement sur trainval, test sur test (le découpage officiel de Phish360)
-  rq2  entraînement sur la période "ancienne", test sur la période "recente" (tâche 3)
-
-Sorties :
-  results/baselines.csv        F1, précision, rappel, ROC-AUC, PR-AUC par modèle et protocole
-  results/gbt_importance.csv   importance des features techniques (GBT, protocole rq1)
-  results/preds_baselines.parquet   probabilité "phishing" de chaque page de test (pour la tâche 10)
-
-Usage :
-    python src/baselines.py                 # les 2 protocoles, 4 cœurs
-    python src/baselines.py --cv            # + validation croisée 3 plis pour régler la régularisation
-    python src/baselines.py --only rq1
-"""
 import argparse
 import csv
 import os

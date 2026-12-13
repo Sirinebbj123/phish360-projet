@@ -29,3 +29,6 @@ shap>=0.46                    # tâche 12 (graphiques SHAP)
 tabulate>=0.9                 # tableaux Markdown du rapport automatique (tâche 10)
 jupyterlab>=4.1
 tqdm>=4.66
+# Interface web (démo)
+streamlit>=1.40
+plotly>=5.20

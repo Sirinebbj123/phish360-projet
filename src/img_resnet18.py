@@ -228,7 +228,8 @@ def main():
         preds.append(pd.DataFrame({"sample_id": df.sample_id.to_numpy()[te], "protocole": proto, "modele": name,
                                    "y": y[te], "p_phishing": p[te]}))
         torch.save(model.state_dict(), f"models/{name}_{proto}.pt")
-        path = dc.save_embeddings(df.iloc[used], part[used], e_used, p_used, "img", proto, "i")
+        path = dc.save_embeddings(df.iloc[used], part[used], e_used, p_used,
+                                  "img_gele" if args.freeze else "img", proto, "i")   # figé : ne remplace pas l'entrée de la fusion
         emb = pd.read_parquet(path)
         emb.insert(4, "img_ok", img_ok[used])
         emb.to_parquet(path, index=False)

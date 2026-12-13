@@ -1,10 +1,4 @@
-"""Tâche 3 (1/3) - extrait des métadonnées légères de chaque page, en distribué.
 
-Lit data/phish360_raw.parquet (lourd : HTML + images) et écrit data/phish360_meta.parquet
-(léger : quelques Mo) qui servira à l'analyse exploratoire et au choix de l'axe temporel (RQ2).
-
-Usage :  python src/extract_meta.py            (4 cœurs par défaut, comme l'ingestion)
-"""
 import argparse
 import io
 import time

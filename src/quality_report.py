@@ -1,8 +1,4 @@
-"""Tâche 2 - contrôle qualité du Parquet Phish360.
 
-Usage :  python src/quality_report.py            (lit data/phish360_raw.parquet)
-Sortie : affichage console + results/quality_report.json
-"""
 import json
 import os
 import sys

@@ -270,7 +270,8 @@ def main():
         if not args.no_save_model:
             torch.save({"model_name": args.model, "max_len": args.max_len, "state_dict": model.state_dict()},
                        f"models/{name}_{proto}.pt")
-        dc.save_embeddings(df.iloc[used], part[used], e_used, p_used, "html", proto, "h")
+        dc.save_embeddings(df.iloc[used], part[used], e_used, p_used,
+                           "html_gele" if args.freeze else "html", proto, "h")   # figé : ne remplace pas l'entrée de la fusion
         del model
         if device == "cuda":
             torch.cuda.empty_cache()

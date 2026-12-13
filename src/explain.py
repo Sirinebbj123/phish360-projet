@@ -1,26 +1,4 @@
-"""Tâche 12 - explicabilité et analyse des erreurs.
 
-Quatre éclairages, du plus global au plus fin :
-  1. SHAP sur les features techniques (XGBoost de la tâche 9) : quelles features poussent vers
-     "phishing" ou "légitime", et dans quel sens (graphique en essaim + importance moyenne).
-  2. Poids des modalités dans la fusion : coefficients du stacking et "portes" moyennes du
-     modèle gated (sur quelle modalité la fusion s'appuie-t-elle ?).
-  3. Analyse des erreurs du meilleur modèle de fusion : faux positifs / faux négatifs, taux d'erreur
-     par marque imitée, par quantité de texte, image manquante, et quelle modalité seule avait
-     raison quand la fusion s'est trompée. Planche des captures des pires erreurs.
-  4. (option) Explications des modèles deep :
-       --gradcam N  Grad-CAM du ResNet18 : zones de la capture qui ont fait dire "phishing"
-       --tokens N   attribution gradient x entrée de DistilBERT : mots qui ont le plus pesé
-
-Sorties (results/ et results/figures/) :
-  shap_tech_<proto>.png, shap_tech_importance_<proto>.csv, fusion_poids.png,
-  erreurs_<proto>.csv, erreurs_resume_<proto>.txt, erreurs_marques_<proto>.png,
-  erreurs_captures_<proto>.png, gradcam_<proto>.png, tokens_distilbert_<proto>.csv
-
-Usage :
-    python src/explain.py                         # rq1 et rq2, sans les options deep
-    python src/explain.py --gradcam 6 --tokens 10 # avec Grad-CAM et mots importants (GPU conseillé)
-"""
 import argparse
 import io
 import os

@@ -1,26 +1,3 @@
-"""Tâche 6 - modèle deep sur l'URL : CharCNN (réseau de convolution sur les caractères).
-
-L'URL est lue caractère par caractère : chaque caractère devient un petit vecteur appris
-(embedding), puis des filtres de convolution de largeur 3, 4 et 5 repèrent des motifs
-("pay", "-log", ".xyz", "//www."...). Un max-pooling garde le motif le plus fort de chaque filtre.
-
-Version Sprint 2 : utilise src/deep_common.py, comme les tâches 7 à 9, pour que TOUS les modèles
-deep aient exactement la même validation (les mêmes 10 % de pages) et les mêmes protocoles :
-  rq1      trainval -> test
-  rq2      période "ancienne" -> "recente"
-  rq2ctrl  mêmes pages que rq2, réparties au hasard (contrôle de taille, tâche 10)
-=> à relancer une fois (moins de 2 minutes sur GPU) avant la fusion (tâche 9).
-
-Sorties :
-  results/deep_results.csv           une ligne par protocole (modele = url_charcnn)
-  results/preds_url_charcnn.parquet  probabilité "phishing" de chaque page de test
-  models/url_charcnn_<proto>.pt      poids du modèle
-  data/emb/url_<proto>.parquet       128 nombres + probabilité par page (entrée de la fusion, tâche 9)
-
-Usage :
-    python src/url_charcnn.py                       # GPU si disponible, 3 protocoles
-    python src/url_charcnn.py --only rq1 --epochs 5
-"""
 import argparse
 import os
 import sys

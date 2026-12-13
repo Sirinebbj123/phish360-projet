@@ -1,13 +1,4 @@
-"""Sprint 2 - vérifie que l'environnement deep learning est prêt (à lancer avant les tâches 6 à 12).
 
-Contrôle : PyTorch + CUDA (GPU, mémoire), torchvision, transformers, xgboost, shap, scipy,
-les entrées du Sprint 1 (data/features/*, data/rq2_split.parquet), un petit calcul sur le GPU,
-et (option --download) le téléchargement des poids DistilBERT et ResNet18.
-
-Usage :
-    python src/check_deep.py
-    python src/check_deep.py --download      # télécharge une fois les modèles pré-entraînés (~ 600 Mo)
-"""
 import argparse
 import importlib
 import os

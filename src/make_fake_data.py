@@ -1,17 +1,4 @@
-"""Données FACTICES pour tester les scripts du Sprint 2 sans le vrai dataset (ni GPU).
 
-Crée, dans un dossier à part (jamais dans data/ du projet), la même structure que les tâches 3 à 5 :
-  <dossier>/data/features/{url_feat,html_text,img_224,tech_feat}/chunk=000/part-0.parquet
-  <dossier>/data/rq2_split.parquet
-  <dossier>/results/baselines.csv et preds_baselines.parquet (fausses baselines)
-Les pages "phishing" ont des URL, textes, images et features un peu différents : les modèles
-doivent donc apprendre quelque chose, mais les scores n'ont AUCUN sens scientifique.
-
-Usage :
-    python src/make_fake_data.py demo_factice --pages 600
-    cd demo_factice
-    python ../src/url_charcnn.py --epochs 2 --pause 0
-"""
 import argparse
 import io
 import os

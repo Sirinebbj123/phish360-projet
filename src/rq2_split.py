@@ -1,18 +1,4 @@
-"""Tâche 3 - découpage temporel pour RQ2 (option A' : âge des kits de phishing).
 
-Constat de l'EDA : les dates de fichiers sont inutilisables, les numéros de dossier ne suivent
-pas le temps, et l'année de copyright des pages légitimes vaut presque toujours 2020
-(date de collecte). En revanche, pour les pages de PHISHING, l'année de copyright varie de 2007
-à 2021 : elle date le kit / la campagne. RQ2 porte justement sur des campagnes de phishing
-postérieures à l'entraînement.
-
-Découpage (sur toutes les pages gardées, trainval + test réunis) :
-  - phishing avec année <= SEUIL      -> période "ancienne"  (entraînement RQ2)
-  - phishing avec année  > SEUIL      -> période "récente"   (test RQ2)
-  - phishing sans année               -> hors expérience RQ2 (gardé pour RQ1)
-  - légitimes : répartis au hasard (graine fixe) dans les deux périodes, même proportion
-Usage :  python src/rq2_split.py [--seuil 2018]
-"""
 import argparse
 
 import numpy as np

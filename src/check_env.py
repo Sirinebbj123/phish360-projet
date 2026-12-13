@@ -1,7 +1,4 @@
-"""Tâche 1 - vérifie que l'environnement du projet Phish360 est prêt.
 
-Usage :  python src/check_env.py
-"""
 import importlib
 import os
 import platform

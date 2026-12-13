@@ -1,11 +1,4 @@
-"""Tâche 3 (2/3) - analyse exploratoire sur les métadonnées (data/phish360_meta.parquet).
 
-Le fichier ne fait que quelques Mo : pandas suffit ici. Le travail lourd (lire 4 Go de HTML et
-d'images) a déjà été fait en distribué par extract_meta.py.
-
-Usage :  python src/eda.py
-Sorties : results/figures/*.png  +  results/eda_summary.txt
-"""
 import os
 
 import matplotlib

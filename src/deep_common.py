@@ -1,21 +1,4 @@
-"""Outils communs aux scripts deep du Sprint 2 (tâches 6 à 12).
 
-Tout ce qui doit être IDENTIQUE d'un modèle à l'autre est ici, pour que les comparaisons soient justes :
-  - les protocoles (quelles pages servent à entraîner / tester) ;
-  - la validation : les mêmes 10 % de pages d'entraînement sont mises de côté pour TOUS les modèles
-    (choix déterministe à partir du sample_id). Une page de validation n'est donc jamais vue
-    par aucun encodeur : c'est sur elle que la fusion "stacking" (tâche 9) apprend ses poids ;
-  - les métriques (F1, précision, rappel, ROC-AUC, PR-AUC, seuil choisi sur la validation) ;
-  - le format des fichiers produits (results/deep_results.csv, results/preds_<modele>.parquet,
-    data/emb/<modalite>_<protocole>.parquet).
-
-Protocoles :
-  rq1      trainval -> test (découpage officiel de Phish360)
-  rq2      période "ancienne" -> période "recente" (tâche 3, année de copyright des kits)
-  rq2ctrl  contrôle de RQ2 : les MÊMES pages que RQ2, mais réparties au hasard avec les mêmes tailles
-           (entraînement = taille de "ancienne"). Si un modèle est bien meilleur en rq2ctrl qu'en rq2,
-           sa baisse en RQ2 vient du temps (nouvelles campagnes) et pas du manque de données.
-"""
 import csv
 import hashlib
 import os

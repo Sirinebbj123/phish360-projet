@@ -1,7 +1,4 @@
-"""Tâche 1 - premier test : Spark lit 10 dossiers du dataset Phish360.
 
-Usage :  python src/hello_spark.py "C:/Users/<vous>/bigdata/Phish360"
-"""
 import os
 import sys
 

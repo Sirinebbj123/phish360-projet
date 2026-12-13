@@ -1,16 +1,4 @@
-"""Tâche 3 (3/3) - décide quelles pages garder, et pourquoi.
 
-On ne réécrit PAS les 4 Go de HTML et d'images : on produit un petit index
-(data/clean_index.parquet) avec keep = True/False et la raison. Les tâches suivantes
-feront une jointure raw + index pour ne lire que les pages gardées.
-
-Règles (dans cet ordre) :
-  1. modalité manquante (HTML ou image)  -> retirée : la fusion a besoin des 4 modalités (RQ1)
-  2. URL en double dans un même split    -> on garde la première, les copies sont retirées
-  3. URL du test déjà présente dans trainval -> retirée du test (fuite de données)
-
-Usage :  python src/clean_index.py
-"""
 import pandas as pd
 
 meta = pd.read_parquet("data/phish360_meta.parquet")
